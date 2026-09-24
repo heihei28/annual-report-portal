@@ -1,9 +1,16 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import RoleShell from './pages/RoleShell'
-import { useAuth } from './store/auth'
+import StudentProfile from './pages/StudentProfile'
+import ClassDetail from './pages/faculty/ClassDetail'
+import Classes from './pages/faculty/Classes'
+import { useAuth, type Role } from './store/auth'
+
+const ALL: Role[] = ['student', 'parent', 'faculty', 'hod', 'admin']
+const STAFF: Role[] = ['faculty', 'hod', 'admin']
 
 export default function App() {
   const init = useAuth((s) => s.init)
@@ -16,20 +23,30 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
 
-        <Route element={<ProtectedRoute allow={['student']} />}>
-          <Route path="/student" element={<RoleShell title="Student Portal" />} />
-        </Route>
-        <Route element={<ProtectedRoute allow={['parent']} />}>
-          <Route path="/parent" element={<RoleShell title="Parent Portal" />} />
-        </Route>
-        <Route element={<ProtectedRoute allow={['faculty']} />}>
-          <Route path="/faculty" element={<RoleShell title="Faculty Portal" />} />
-        </Route>
-        <Route element={<ProtectedRoute allow={['hod']} />}>
-          <Route path="/hod" element={<RoleShell title="HoD Portal" />} />
-        </Route>
-        <Route element={<ProtectedRoute allow={['admin']} />}>
-          <Route path="/admin" element={<RoleShell title="Admin Portal" />} />
+        <Route element={<ProtectedRoute allow={ALL} />}>
+          <Route element={<AppLayout />}>
+            <Route element={<ProtectedRoute allow={['student']} />}>
+              <Route path="/student" element={<RoleShell title="Student Dashboard" />} />
+            </Route>
+            <Route element={<ProtectedRoute allow={['parent']} />}>
+              <Route path="/parent" element={<RoleShell title="Parent Dashboard" />} />
+            </Route>
+            <Route element={<ProtectedRoute allow={['faculty']} />}>
+              <Route path="/faculty" element={<RoleShell title="Faculty Dashboard" />} />
+            </Route>
+            <Route element={<ProtectedRoute allow={['hod']} />}>
+              <Route path="/hod" element={<RoleShell title="HoD Dashboard" />} />
+            </Route>
+            <Route element={<ProtectedRoute allow={['admin']} />}>
+              <Route path="/admin" element={<RoleShell title="Admin Dashboard" />} />
+            </Route>
+
+            <Route element={<ProtectedRoute allow={STAFF} />}>
+              <Route path="/classes" element={<Classes />} />
+              <Route path="/classes/:offeringId" element={<ClassDetail />} />
+              <Route path="/students/:studentId" element={<StudentProfile />} />
+            </Route>
+          </Route>
         </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />

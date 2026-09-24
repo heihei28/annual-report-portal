@@ -3,7 +3,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../store/auth'
 
 export default function RoleShell({ title }: { title: string }) {
-  const { profile, signOut } = useAuth()
+  const { profile } = useAuth()
   const [result, setResult] = useState('')
 
   const call = async (path: string) => {
@@ -17,53 +17,33 @@ export default function RoleShell({ title }: { title: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      <header className="flex items-center justify-between bg-white px-6 py-4 shadow-sm">
-        <h1 className="text-lg font-semibold text-slate-900">{title}</h1>
-        <div className="flex items-center gap-4">
-          <div className="text-right text-sm">
-            <div className="font-medium text-slate-900">{profile?.full_name}</div>
-            <div className="text-slate-500">
-              {profile?.role}
-              {profile?.departments ? ` · ${profile.departments.code}` : ''}
-            </div>
-          </div>
+    <div className="mx-auto max-w-3xl space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
+        <p className="text-slate-500">Welcome back, {profile?.full_name}. Dashboards arrive in the next steps.</p>
+      </div>
+      <div className="rounded-xl bg-white p-6 shadow-sm">
+        <h2 className="font-semibold text-slate-900">Backend connection test</h2>
+        <div className="mt-4 flex gap-3">
           <button
-            onClick={() => void signOut()}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50"
+            onClick={() => void call('/api/me')}
+            className="rounded-lg bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-700"
           >
-            Sign out
+            GET /api/me
+          </button>
+          <button
+            onClick={() => void call('/api/hod-only')}
+            className="rounded-lg bg-slate-800 px-3 py-2 text-sm text-white hover:bg-slate-900"
+          >
+            GET /api/hod-only
           </button>
         </div>
-      </header>
-
-      <main className="mx-auto max-w-2xl p-6">
-        <div className="rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="font-semibold text-slate-900">Backend connection test</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Dashboards for this role will be built here in later steps.
-          </p>
-          <div className="mt-4 flex gap-3">
-            <button
-              onClick={() => void call('/api/me')}
-              className="rounded-lg bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-700"
-            >
-              GET /api/me
-            </button>
-            <button
-              onClick={() => void call('/api/hod-only')}
-              className="rounded-lg bg-slate-800 px-3 py-2 text-sm text-white hover:bg-slate-900"
-            >
-              GET /api/hod-only
-            </button>
-          </div>
-          {result && (
-            <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-green-300">
-              {result}
-            </pre>
-          )}
-        </div>
-      </main>
+        {result && (
+          <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-green-300">
+            {result}
+          </pre>
+        )}
+      </div>
     </div>
   )
 }
