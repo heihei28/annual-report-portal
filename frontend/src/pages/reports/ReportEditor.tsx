@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Download, ExternalLink } from 'lucide-react'
+import { ArrowLeft, Download, ExternalLink, Sparkles } from 'lucide-react'
 import { api } from '../../lib/api'
 import { fetchBlob, saveBlob } from '../../lib/download'
 import type { ReportDetail, ReportStatus } from '../../lib/reportTypes'
 import StatusBadge from '../../components/StatusBadge'
 import { useAuth } from '../../store/auth'
+
 
 function actionsFor(role: string | undefined, status: ReportStatus): { label: string; to: ReportStatus }[] {
   if (status === 'draft') return [{ label: 'Submit for approval', to: 'submitted' }]
@@ -58,6 +59,15 @@ function EditorBody({ detail, rid }: { detail: ReportDetail; rid: number }) {
     mutationFn: (to: ReportStatus) =>
       api(`/api/reports/${rid}/status`, { method: 'PATCH', body: JSON.stringify({ status: to }) }),
     onSuccess: refresh,
+  })
+
+  const draft = useMutation({
+    mutationFn: (key: string) =>
+      api<{ data: { text: string }; cached: boolean }>('/api/ai/report-section', {
+        method: 'POST',
+        body: JSON.stringify({ report_id: rid, key, fresh: true }),
+      }),
+    onSuccess: (r, key) => setDrafts((d) => ({ ...d, [key]: r.data.text })),
   })
 
   const pdf = async () => {
@@ -148,6 +158,14 @@ function EditorBody({ detail, rid }: { detail: ReportDetail; rid: number }) {
                   Start from auto text
                 </button>
                 <button
+                  disabled={!editable || draft.isPending}
+                  onClick={() => draft.mutate(s.key)}
+                  className="flex items-center gap-1 text-violet-700 hover:underline disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {draft.isPending && draft.variables === s.key ? 'Drafting...' : 'Draft with AI'}
+                </button>
+                <button
                   disabled={!editable}
                   onClick={() => setDrafts({ ...drafts, [s.key]: '' })}
                   className="text-slate-500 hover:underline disabled:opacity-50"
@@ -159,6 +177,7 @@ function EditorBody({ detail, rid }: { detail: ReportDetail; rid: number }) {
             </div>
           ))}
           {save.error && <p className="text-sm text-red-600">{(save.error as Error).message}</p>}
+          {draft.error && <p className="text-sm text-red-600">{(draft.error as Error).message}</p>}
         </div>
 
         <div className="rounded-xl bg-white p-3 shadow-sm">

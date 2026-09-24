@@ -10,6 +10,9 @@ import Chart from '../../components/Chart'
 import KpiCard from '../../components/KpiCard'
 import Panel from '../../components/Panel'
 import RiskBadge from '../../components/RiskBadge'
+import AiPanel from '../../components/AiPanel'
+import { DeptInsightsView } from '../../components/AiViews'
+import type { DeptInsights } from '../../lib/aiTypes'
 
 function StudentTable({ rows }: { rows: StudentRow[] }) {
   if (rows.length === 0) return <p className="text-sm text-slate-500">None.</p>
@@ -178,6 +181,14 @@ export default function DeptDashboard() {
         <KpiCard label="High risk" value={k.high_risk} tone="bad" />
         <KpiCard label="Medium risk" value={k.medium_risk} tone="warn" />
       </div>
+      <AiPanel<DeptInsights>
+        key={`${code ?? 'own'}-${year ?? 'all'}`}
+        title="AI insights"
+        hint="Observations, possible causes and suggested actions for the current view"
+        path="/api/ai/dept-insights"
+        body={{ dept: code ?? null, year }}
+        render={(d) => <DeptInsightsView data={d} />}
+      />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">

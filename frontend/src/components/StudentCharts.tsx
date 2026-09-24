@@ -10,6 +10,9 @@ import Chart from './Chart'
 import KpiCard from './KpiCard'
 import Panel from './Panel'
 import RiskBadge from './RiskBadge'
+import AiPanel from './AiPanel'
+import { StudentAiView } from './AiViews'
+import type { StudentAi } from '../lib/aiTypes'
 
 interface Props {
   studentId?: string
@@ -143,11 +146,14 @@ export default function StudentCharts({ studentId, compact = false }: Props) {
         <Chart option={trendOption} height={260} />
       </Panel>
 
-      {!compact && (
-        <div className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">
-          Personalised AI recommendations will appear here in a later step.
-        </div>
-      )}
+      <AiPanel<StudentAi>
+        key={studentId ?? 'me'}
+        title="AI recommendations"
+        hint="Strengths, focus areas and a weekly plan based on the marks and attendance above"
+        path="/api/ai/student"
+        body={{ student_id: studentId ?? null }}
+        render={(d) => <StudentAiView data={d} />}
+      />
     </div>
   )
 }

@@ -7,6 +7,9 @@ import { pct } from '../../lib/format'
 import type { AlertDetailResponse } from '../../lib/types'
 import RiskBadge from '../../components/RiskBadge'
 import { useAuth } from '../../store/auth'
+import AiPanel from '../../components/AiPanel'
+import { AlertAiView } from '../../components/AiViews'
+import type { AlertAi } from '../../lib/aiTypes'
 
 const OPTIONS = [
   { key: 'notify_student', label: 'Notify student' },
@@ -146,6 +149,14 @@ export default function AlertDetail() {
           {a.reasons.map((r) => <li key={r}>{r}</li>)}
         </ul>
       </div>
+      <AiPanel<AlertAi>
+        key={a.id}
+        title="AI explanation and suggestions"
+        hint="Possible factors, interventions and draft messages you can edit"
+        path="/api/ai/alert"
+        body={{ alert_id: a.id }}
+        render={(d) => <AlertAiView data={d} onUse={(t) => setNote(t)} />}
+      />
 
       {!closed && (
         <div className="rounded-xl bg-white p-6 shadow-sm">
