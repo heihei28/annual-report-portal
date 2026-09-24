@@ -5,6 +5,7 @@ import { api } from '../lib/api'
 import { pct } from '../lib/format'
 import type { StudentProfileResponse } from '../lib/types'
 import RiskBadge from '../components/RiskBadge'
+import StudentCharts from '../components/StudentCharts'
 
 export default function StudentProfile() {
   const { studentId } = useParams()
@@ -123,6 +124,7 @@ export default function StudentProfile() {
           </tbody>
         </table>
       </div>
+      <StudentCharts studentId={data.id} compact />
     </div>
   )
 }

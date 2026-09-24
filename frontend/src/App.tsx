@@ -4,8 +4,11 @@ import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Meetings from './pages/Meetings'
-import RoleShell from './pages/RoleShell'
 import StudentProfile from './pages/StudentProfile'
+import DeptDashboard from './pages/dashboards/DeptDashboard'
+import FacultyDashboard from './pages/dashboards/FacultyDashboard'
+import InstituteDashboard from './pages/dashboards/InstituteDashboard'
+import StudentDashboard from './pages/dashboards/StudentDashboard'
 import AlertDetail from './pages/faculty/AlertDetail'
 import Alerts from './pages/faculty/Alerts'
 import ClassDetail from './pages/faculty/ClassDetail'
@@ -29,19 +32,20 @@ export default function App() {
         <Route element={<ProtectedRoute allow={ALL} />}>
           <Route element={<AppLayout />}>
             <Route element={<ProtectedRoute allow={['student']} />}>
-              <Route path="/student" element={<RoleShell title="Student Dashboard" />} />
+              <Route path="/student" element={<StudentDashboard />} />
             </Route>
             <Route element={<ProtectedRoute allow={['parent']} />}>
-              <Route path="/parent" element={<RoleShell title="Parent Dashboard" />} />
+              <Route path="/parent" element={<StudentDashboard />} />
             </Route>
             <Route element={<ProtectedRoute allow={['faculty']} />}>
-              <Route path="/faculty" element={<RoleShell title="Faculty Dashboard" />} />
+              <Route path="/faculty" element={<FacultyDashboard />} />
             </Route>
             <Route element={<ProtectedRoute allow={['hod']} />}>
-              <Route path="/hod" element={<RoleShell title="HoD Dashboard" />} />
+              <Route path="/hod" element={<DeptDashboard />} />
             </Route>
             <Route element={<ProtectedRoute allow={['admin']} />}>
-              <Route path="/admin" element={<RoleShell title="Admin Dashboard" />} />
+              <Route path="/admin" element={<InstituteDashboard />} />
+              <Route path="/departments/:code" element={<DeptDashboard />} />
             </Route>
 
             <Route path="/meetings" element={<Meetings />} />
