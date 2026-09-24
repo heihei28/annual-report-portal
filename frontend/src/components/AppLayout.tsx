@@ -1,8 +1,10 @@
+import NotificationBell from './NotificationBell'
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { GraduationCap, LogOut, Menu, X } from 'lucide-react'
 import { NAV } from '../lib/nav'
 import { useAuth } from '../store/auth'
+
 
 export default function AppLayout() {
   const { profile, signOut } = useAuth()
@@ -73,6 +75,7 @@ export default function AppLayout() {
             {profile.departments ? profile.departments.name : 'Institute-wide'}
           </div>
           <div className="flex items-center gap-4">
+            <NotificationBell />
             <div className="text-right text-sm">
               <div className="font-medium text-slate-900">{profile.full_name}</div>
               <div className="text-slate-500 capitalize">

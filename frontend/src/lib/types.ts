@@ -72,3 +72,67 @@ export interface StudentProfileResponse {
   summary: StudentSummary
   subjects: Subject[]
 }
+
+export type AlertStatus = 'open' | 'actioned' | 'resolved' | 'dismissed'
+
+export interface AlertItem {
+  id: number
+  student_id: string
+  roll_no: string
+  year: number
+  student_name: string
+  severity: 'medium' | 'high'
+  risk_score: number
+  reasons: string[]
+  metrics: {
+    attendance_pct: number | null
+    avg_pct: number | null
+    failing_subjects: number
+    trend: number
+  }
+  status: AlertStatus
+  escalated: boolean
+  assigned_name: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface AlertActionRow {
+  id: number
+  action_type: string
+  notes: string | null
+  actor_name: string | null
+  created_at: string
+}
+
+export type MeetingStatus = 'pending' | 'accepted' | 'reschedule_requested' | 'completed' | 'cancelled'
+
+export interface Meeting {
+  id: number
+  alert_id: number | null
+  student_id: string
+  student_name: string
+  organizer_name: string
+  scheduled_at: string
+  location: string | null
+  agenda: string | null
+  status: MeetingStatus
+  response_note: string | null
+}
+
+export interface AlertDetailResponse {
+  alert: AlertItem
+  has_parent: boolean
+  actions: AlertActionRow[]
+  meetings: Meeting[]
+}
+
+export interface AppNotification {
+  id: number
+  type: string
+  title: string
+  body: string | null
+  link: string | null
+  read_at: string | null
+  created_at: string
+}
