@@ -14,6 +14,7 @@ import Alerts from './pages/faculty/Alerts'
 import ClassDetail from './pages/faculty/ClassDetail'
 import Classes from './pages/faculty/Classes'
 import { useAuth, type Role } from './store/auth'
+import DataEntry from './pages/faculty/DataEntry'
 
 const ALL: Role[] = ['student', 'parent', 'faculty', 'hod', 'admin']
 const STAFF: Role[] = ['faculty', 'hod', 'admin']
@@ -55,6 +56,7 @@ export default function App() {
               <Route path="/classes/:offeringId" element={<ClassDetail />} />
               <Route path="/students/:studentId" element={<StudentProfile />} />
               <Route path="/alerts" element={<Alerts />} />
+              <Route path="/data-entry" element={<DataEntry />} />
               <Route path="/alerts/:alertId" element={<AlertDetail />} />
             </Route>
           </Route>
