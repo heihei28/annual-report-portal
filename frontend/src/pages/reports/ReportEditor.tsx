@@ -70,6 +70,17 @@ function EditorBody({ detail, rid }: { detail: ReportDetail; rid: number }) {
     onSuccess: (r, key) => setDrafts((d) => ({ ...d, [key]: r.data.text })),
   })
 
+  const addTask = useMutation({
+    mutationFn: (key: string) =>
+      api('/api/kanban/quick-task', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: `Write "${sections.find((s) => s.key === key)?.title}" – ${report.title}`,
+          link: `/reports/${rid}`, source: 'report',
+        }),
+      }),
+  })
+
   const pdf = async () => {
     setPdfBusy(true)
     setPdfErr('')
@@ -171,6 +182,13 @@ function EditorBody({ detail, rid }: { detail: ReportDetail; rid: number }) {
                   className="text-slate-500 hover:underline disabled:opacity-50"
                 >
                   Clear (use auto)
+                </button>
+                <button
+                  disabled={addTask.isPending}
+                  onClick={() => addTask.mutate(s.key)}
+                  className="text-slate-500 hover:underline disabled:opacity-50"
+                >
+                  + Task
                 </button>
                 {savedKey === s.key && save.isSuccess && <span className="text-green-600">Saved</span>}
               </div>

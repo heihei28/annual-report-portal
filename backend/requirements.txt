@@ -1,3 +1,10 @@
 supabase
 python-dotenv
 faker
+fastapi
+uvicorn[standard]
+python-multipart
+openpyxl
+matplotlib
+jinja2
+playwright

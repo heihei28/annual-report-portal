@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1e293b; font-size: 11pt; line-height: 1.5; margin: 0; padding: 24px; }
+  .cover { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; border: 3px solid #4f46e5; padding: 40px; }
+  .cover .inst { font-size: 14pt; letter-spacing: 3px; text-transform: uppercase; color: #4f46e5; }
+  .cover h1 { font-size: 30pt; margin: 24px 0 8px; color: #0f172a; }
+  .cover .sub { font-size: 14pt; color: #475569; }
+  .cover .meta { margin-top: 40px; font-size: 10pt; color: #94a3b8; }
+  h2 { color: #4f46e5; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px; margin-top: 28px; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; color: #334155; break-after: avoid; }
+  p { margin: 6px 0; text-align: justify; }
+  .kpis { display: flex; gap: 10px; margin: 12px 0; }
+  .kpi { flex: 1; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center; }
+  .kpi b { display: block; font-size: 16pt; color: #0f172a; }
+  .kpi span { font-size: 8pt; text-transform: uppercase; color: #94a3b8; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9.5pt; }
+  th { background: #f1f5f9; text-align: left; padding: 5px 7px; border: 1px solid #e2e8f0; }
+  td { padding: 5px 7px; border: 1px solid #e2e8f0; }
+  tr { break-inside: avoid; }
+  .charts { display: flex; gap: 10px; align-items: center; }
+  .charts img { max-width: 100%; }
+  .muted { color: #94a3b8; font-style: italic; }
+  img { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="inst">{{ institute }}</div>
+  <h1>{{ title }}</h1>
+  <div class="sub">Department of {{ c.dept.name }}</div>
+  <div class="sub">Academic year {{ academic_year }}</div>
+  <div class="meta">Generated on {{ generated }}</div>
+</div>
+
+{% for s in sections %}
+<section>
+  <h2>{{ loop.index }}. {{ s.title }}</h2>
+  {% for p in s.text|paras %}<p>{{ p }}</p>{% endfor %}
+
+  {% if s.key == 'overview' %}
+    <div class="kpis">
+      <div class="kpi"><b>{{ c.dash.kpis.students }}</b><span>Students</span></div>
+      <div class="kpi"><b>{{ c.faculty|length }}</b><span>Faculty</span></div>
+      <div class="kpi"><b>{{ c.dash.courses|length }}</b><span>Courses</span></div>
+      <div class="kpi"><b>{{ c.dash.kpis.attendance_pct if c.dash.kpis.attendance_pct is not none else 'n/a' }}%</b><span>Attendance</span></div>
+    </div>
+
+  {% elif s.key == 'academics' %}
+    <div class="kpis">
+      <div class="kpi"><b>{{ c.dash.kpis.avg_pct if c.dash.kpis.avg_pct is not none else 'n/a' }}%</b><span>Avg marks</span></div>
+      <div class="kpi"><b>{{ c.dash.kpis.pass_pct if c.dash.kpis.pass_pct is not none else 'n/a' }}%</b><span>Pass rate</span></div>
+      <div class="kpi"><b>{{ c.dash.kpis.high_risk }}</b><span>High risk</span></div>
+      <div class="kpi"><b>{{ c.dash.kpis.medium_risk }}</b><span>Medium risk</span></div>
+    </div>
+    <h3>Performance by year</h3>
+    <img src="{{ charts.year }}" style="width:100%">
+    <table>
+      <tr><th>Year</th><th>Students</th><th>Avg marks</th><th>Attendance</th><th>Pass %</th><th>High risk</th></tr>
+      {% for y in c.dash.by_year %}
+      <tr><td>Year {{ y.year }}</td><td>{{ y.students }}</td><td>{{ y.avg_pct }}%</td><td>{{ y.attendance_pct }}%</td><td>{{ y.pass_pct }}%</td><td>{{ y.high_risk }}</td></tr>
+      {% endfor %}
+    </table>
+    <div class="charts">
+      <div style="flex:1"><h3>Risk distribution</h3><img src="{{ charts.risk }}"></div>
+      <div style="flex:1"><h3>Marks distribution</h3><img src="{{ charts.marks }}"></div>
+    </div>
+    <h3>Subjects with the lowest pass rate</h3>
+    <img src="{{ charts.courses }}" style="width:100%">
+
+  {% elif s.key == 'support' %}
+    <table>
+      <tr><th>Measure</th><th>Count</th></tr>
+      <tr><td>Students flagged</td><td>{{ c.support.total }}</td></tr>
+      <tr><td>High-severity alerts</td><td>{{ c.support.high }}</td></tr>
+      <tr><td>Active alerts</td><td>{{ c.support.active }}</td></tr>
+      <tr><td>Resolved</td><td>{{ c.support.resolved }}</td></tr>
+      <tr><td>Student notices sent</td><td>{{ c.support.student_notices }}</td></tr>
+      <tr><td>Parent notices sent</td><td>{{ c.support.parent_notices }}</td></tr>
+      <tr><td>Meetings scheduled</td><td>{{ c.support.meetings }}</td></tr>
+      <tr><td>Escalated to HoD</td><td>{{ c.support.escalated }}</td></tr>
+    </table>
+
+  {% elif s.key == 'research' %}
+    {% if c.pubs %}
+    <table>
+      <tr><th>Date</th><th>Title</th><th>Authors</th><th>Venue</th><th>Type</th><th>Indexed</th></tr>
+      {% for p in c.pubs %}
+      <tr><td>{{ p.published_on }}</td><td>{{ p.title }}</td><td>{{ p.authors }}</td><td>{{ p.venue }}</td><td>{{ p.pub_type }}</td><td>{{ p.indexing }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+  {% elif s.key == 'events' %}
+    {% if c.events %}
+    <table>
+      <tr><th>Date</th><th>Event</th><th>Type</th><th>Participants</th></tr>
+      {% for e in c.events %}
+      <tr><td>{{ e.held_on }}</td><td>{{ e.name }}</td><td>{{ e.event_type }}</td><td>{{ e.participants }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+  {% elif s.key == 'achievements' %}
+    {% if c.achievements %}
+    <table>
+      <tr><th>Date</th><th>Student</th><th>Roll no</th><th>Achievement</th><th>Level</th></tr>
+      {% for a in c.achievements %}
+      <tr><td>{{ a.achieved_on }}</td><td>{{ a.student_name }}</td><td>{{ a.roll_no }}</td><td>{{ a.title }}</td><td>{{ a.level }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+  {% elif s.key == 'faculty' %}
+    <table>
+      <tr><th>#</th><th>Name</th><th>Designation</th></tr>
+      {% for f in c.faculty %}
+      <tr><td>{{ loop.index }}</td><td>{{ f.name }}</td><td>{{ f.designation }}</td></tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</section>
+{% endfor %}
+
+</body>
+</html>

@@ -83,6 +83,17 @@ export default function AlertDetail() {
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['alert', alertId] }),
   })
 
+  const addTask = useMutation({
+    mutationFn: () =>
+      api('/api/kanban/quick-task', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: `Follow up: ${a.student_name} (${a.roll_no})`,
+          link: `/alerts/${a.id}`, source: 'alert', description: a.reasons[0] ?? null,
+        }),
+      }),
+  })
+
   if (isLoading) return <p className="text-slate-500">Loading alert...</p>
   if (error) return <p className="text-red-600">{(error as Error).message}</p>
   if (!data) return null
@@ -119,6 +130,11 @@ export default function AlertDetail() {
           <Link to={`/students/${a.student_id}`} className="text-sm text-indigo-600 hover:underline">
             View full student profile
           </Link>
+          {' · '}
+          <button onClick={() => addTask.mutate()} disabled={addTask.isPending}
+            className="text-sm text-indigo-600 hover:underline disabled:opacity-50">
+            {addTask.isSuccess ? 'Added to my tasks' : addTask.isPending ? 'Adding...' : '+ Add to my tasks'}
+          </button>
         </div>
         <div className="text-right">
           <RiskBadge level={a.severity} />

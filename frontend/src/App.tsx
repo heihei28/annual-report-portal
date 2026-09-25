@@ -18,6 +18,8 @@ import DataEntry from './pages/faculty/DataEntry'
 import ReportEditor from './pages/reports/ReportEditor'
 import Reports from './pages/reports/Reports'
 import Assistant from './pages/Assistant'
+import CalendarPage from './pages/Calendar'
+import Kanban from './pages/Kanban'
 
 const ALL: Role[] = ['student', 'parent', 'faculty', 'hod', 'admin']
 const STAFF: Role[] = ['faculty', 'hod', 'admin']
@@ -54,6 +56,7 @@ export default function App() {
 
             <Route path="/meetings" element={<Meetings />} />
             <Route path="/assistant" element={<Assistant />} />
+            <Route path="/calendar" element={<CalendarPage />} />
 
             <Route element={<ProtectedRoute allow={STAFF} />}>
               <Route path="/classes" element={<Classes />} />
@@ -61,6 +64,7 @@ export default function App() {
               <Route path="/students/:studentId" element={<StudentProfile />} />
               <Route path="/alerts" element={<Alerts />} />
               <Route path="/data-entry" element={<DataEntry />} />
+              <Route path="/kanban" element={<Kanban />} />
               <Route path="/alerts/:alertId" element={<AlertDetail />} />
             </Route>
             <Route element={<ProtectedRoute allow={['hod', 'admin']} />}>

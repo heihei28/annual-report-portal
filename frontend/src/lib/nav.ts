@@ -14,15 +14,14 @@ export interface NavItem {
 export const NAV: Record<Role, NavItem[]> = {
   student: [
     { label: 'Dashboard', to: '/student', icon: LayoutDashboard },
-    { label: 'My Performance', to: '#', icon: BookOpen, soon: true },
     { label: 'Alerts & Meetings', to: '/meetings', icon: Bell },
-    { label: 'Calendar', to: '#', icon: CalendarDays, soon: true },
+    { label: 'Calendar', to: '/calendar', icon: CalendarDays },
     { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   parent: [
     { label: 'Dashboard', to: '/parent', icon: LayoutDashboard },
-    { label: 'Child Performance', to: '#', icon: BookOpen, soon: true },
     { label: 'Alerts & Meetings', to: '/meetings', icon: Bell },
+    { label: 'Calendar', to: '/calendar', icon: CalendarDays },
     { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   faculty: [
@@ -31,8 +30,8 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'Alerts', to: '/alerts', icon: Bell },
     { label: 'Meetings', to: '/meetings', icon: CalendarCheck },
     { label: 'Data Entry', to: '/data-entry', icon: Upload },
-    { label: 'Calendar', to: '#', icon: CalendarDays, soon: true },
-    { label: 'Tasks', to: '#', icon: ListTodo, soon: true },
+    { label: 'Calendar', to: '/calendar', icon: CalendarDays },
+    { label: 'Tasks', to: '/kanban', icon: ListTodo },
     { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   hod: [
@@ -42,8 +41,8 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'Meetings', to: '/meetings', icon: CalendarCheck },
     { label: 'Data Entry', to: '/data-entry', icon: Upload },
     { label: 'Reports', to: '/reports', icon: FileText },
-    { label: 'Tasks', to: '#', icon: ListTodo, soon: true },
-    { label: 'Calendar', to: '#', icon: CalendarDays, soon: true },
+    { label: 'Calendar', to: '/calendar', icon: CalendarDays },
+    { label: 'Tasks', to: '/kanban', icon: ListTodo },
     { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   admin: [
@@ -51,9 +50,10 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'All Classes', to: '/classes', icon: BookOpen },
     { label: 'Alerts', to: '/alerts', icon: Bell },
     { label: 'Meetings', to: '/meetings', icon: CalendarCheck },
-    { label: 'Data Entry', to: '/data-entry', icon: Upload },
     { label: 'Reports', to: '/reports', icon: FileText },
-    { label: 'Users', to: '#', icon: Users, soon: true },
+    { label: 'Calendar', to: '/calendar', icon: CalendarDays },
+    { label: 'Tasks', to: '/kanban', icon: ListTodo },
     { label: 'Assistant', to: '/assistant', icon: Bot },
+    { label: 'Users', to: '#', icon: Users, soon: true },
   ],
 }
