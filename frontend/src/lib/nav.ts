@@ -17,12 +17,13 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'My Performance', to: '#', icon: BookOpen, soon: true },
     { label: 'Alerts & Meetings', to: '/meetings', icon: Bell },
     { label: 'Calendar', to: '#', icon: CalendarDays, soon: true },
-    { label: 'Assistant', to: '#', icon: Bot, soon: true },
+    { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   parent: [
     { label: 'Dashboard', to: '/parent', icon: LayoutDashboard },
     { label: 'Child Performance', to: '#', icon: BookOpen, soon: true },
     { label: 'Alerts & Meetings', to: '/meetings', icon: Bell },
+    { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   faculty: [
     { label: 'Dashboard', to: '/faculty', icon: LayoutDashboard },
@@ -32,7 +33,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'Data Entry', to: '/data-entry', icon: Upload },
     { label: 'Calendar', to: '#', icon: CalendarDays, soon: true },
     { label: 'Tasks', to: '#', icon: ListTodo, soon: true },
-    { label: 'Assistant', to: '#', icon: Bot, soon: true },
+    { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   hod: [
     { label: 'Dashboard', to: '/hod', icon: LayoutDashboard },
@@ -43,7 +44,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'Reports', to: '/reports', icon: FileText },
     { label: 'Tasks', to: '#', icon: ListTodo, soon: true },
     { label: 'Calendar', to: '#', icon: CalendarDays, soon: true },
-    { label: 'Assistant', to: '#', icon: Bot, soon: true },
+    { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   admin: [
     { label: 'Dashboard', to: '/admin', icon: LayoutDashboard },
@@ -53,5 +54,6 @@ export const NAV: Record<Role, NavItem[]> = {
     { label: 'Data Entry', to: '/data-entry', icon: Upload },
     { label: 'Reports', to: '/reports', icon: FileText },
     { label: 'Users', to: '#', icon: Users, soon: true },
+    { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
 }
