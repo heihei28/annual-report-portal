@@ -5,6 +5,13 @@ from .config import FRONTEND_URL
 from .routers import academics, agent, ai, alerts, calendar, dashboards, ingest, kanban, me, meetings, reports
 app = FastAPI(title="Annual Report Portal API")
 
+@app.get("/")
+def root():
+    return {
+        "message": "Annual Report Portal API is running",
+        "status": "ok",
+        "docs": "/docs"
+    }
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[FRONTEND_URL, "http://127.0.0.1:5173"],
