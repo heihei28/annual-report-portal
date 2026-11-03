@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import FRONTEND_URL
-from .routers import academics, agent, ai, alerts, calendar, dashboards, ingest, kanban, me, meetings, reports
+from .routers import academics, agent, ai, alerts, calendar, competency, dashboards, ingest, kanban, me, meetings, reports, roadmap
 app = FastAPI(title="Annual Report Portal API")
 
 @app.get("/")
@@ -37,3 +37,5 @@ app.include_router(ai.router)
 app.include_router(agent.router)
 app.include_router(calendar.router)
 app.include_router(kanban.router)
+app.include_router(competency.router)
+app.include_router(roadmap.router)

@@ -1,5 +1,5 @@
 import {
-  Bell, BookOpen, Bot, CalendarCheck, CalendarDays, FileText, LayoutDashboard,
+  Bell, BookOpen, Bot, CalendarCheck, CalendarDays, Target, FileText, LayoutDashboard,
   ListTodo, Upload, Users, type LucideIcon,
 } from 'lucide-react'
 import type { Role } from '../store/auth'
@@ -14,12 +14,14 @@ export interface NavItem {
 export const NAV: Record<Role, NavItem[]> = {
   student: [
     { label: 'Dashboard', to: '/student', icon: LayoutDashboard },
+    { label: 'Skills & Readiness', to: '/skills', icon: Target },
     { label: 'Alerts & Meetings', to: '/meetings', icon: Bell },
     { label: 'Calendar', to: '/calendar', icon: CalendarDays },
     { label: 'Assistant', to: '/assistant', icon: Bot },
   ],
   parent: [
     { label: 'Dashboard', to: '/parent', icon: LayoutDashboard },
+    { label: 'Skills & Readiness', to: '/skills', icon: Target },
     { label: 'Alerts & Meetings', to: '/meetings', icon: Bell },
     { label: 'Calendar', to: '/calendar', icon: CalendarDays },
     { label: 'Assistant', to: '/assistant', icon: Bot },

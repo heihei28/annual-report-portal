@@ -20,6 +20,7 @@ import Reports from './pages/reports/Reports'
 import Assistant from './pages/Assistant'
 import CalendarPage from './pages/Calendar'
 import Kanban from './pages/Kanban'
+import Skills from './pages/Skills'
 
 const ALL: Role[] = ['student', 'parent', 'faculty', 'hod', 'admin']
 const STAFF: Role[] = ['faculty', 'hod', 'admin']
@@ -54,6 +55,10 @@ export default function App() {
               <Route path="/departments/:code" element={<DeptDashboard />} />
             </Route>
 
+            <Route element={<ProtectedRoute allow={['student', 'parent']} />}>
+              <Route path="/skills" element={<Skills />} />
+            </Route>
+
             <Route path="/meetings" element={<Meetings />} />
             <Route path="/assistant" element={<Assistant />} />
             <Route path="/calendar" element={<CalendarPage />} />
@@ -62,6 +67,7 @@ export default function App() {
               <Route path="/classes" element={<Classes />} />
               <Route path="/classes/:offeringId" element={<ClassDetail />} />
               <Route path="/students/:studentId" element={<StudentProfile />} />
+              <Route path="/students/:studentId/skills" element={<Skills />} />
               <Route path="/alerts" element={<Alerts />} />
               <Route path="/data-entry" element={<DataEntry />} />
               <Route path="/kanban" element={<Kanban />} />

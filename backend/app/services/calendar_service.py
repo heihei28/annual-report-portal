@@ -20,6 +20,42 @@ def _visible_departments(user):
     rows = sb.table("students").select("department_id").eq("id", sid).limit(1).execute().data
     return [rows[0]["department_id"]] if rows else []
 
+def _roadmap_items(user, start, end):
+    """Checkpoints (and projects for students/parents) from active roadmaps."""
+    if user.role == "student":
+        sids = [user.id]
+    elif user.role == "parent":
+        child = _parent_child(user.id)
+        sids = [child] if child else []
+    elif user.role == "faculty":
+        sids = [s["id"] for s in sb.table("students").select("id").eq("advisor_id", user.id).execute().data]
+    else:
+        return []
+    if not sids:
+        return []
+
+    rms = (sb.table("roadmaps").select("id,student_id").in_("student_id", sids)
+           .eq("status", "active").execute().data)
+    if not rms:
+        return []
+    owner = {r["id"]: r["student_id"] for r in rms}
+    kinds = ["checkpoint"] if user.role == "faculty" else ["checkpoint", "project"]
+    rows = (sb.table("roadmap_items").select("id,roadmap_id,kind,title,due_date")
+            .in_("roadmap_id", list(owner)).in_("kind", kinds).neq("status", "done")
+            .gte("due_date", start).lte("due_date", end).execute().data)
+
+    names = people_names(list(owner.values())) if user.role == "faculty" else {}
+    out = []
+    for r in rows:
+        sid = owner[r["roadmap_id"]]
+        if user.role == "faculty":
+            title, link = f"Checkpoint: {names.get(sid)}", f"/students/{sid}/roadmap"
+        else:
+            title, link = r["title"], "/roadmap"
+        out.append({"id": f"roadmap-{r['id']}", "type": "roadmap", "title": title,
+                    "date": r["due_date"], "link": link})
+    return out
+
 
 def get_range(user, start: str, end: str):
     items = []
@@ -57,4 +93,5 @@ def get_range(user, start: str, end: str):
             items.append({"id": f"note-{n['id']}", "type": n["note_type"], "title": n["title"],
                           "date": n["start_date"], "end_date": n["end_date"], "link": None})
 
+    items += _roadmap_items(user, start, end)
     return items

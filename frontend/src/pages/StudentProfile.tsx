@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { api } from '../lib/api'
 import { pct } from '../lib/format'
@@ -46,6 +46,12 @@ export default function StudentProfile() {
             {data.batch ? ` · Batch ${data.batch}` : ''}
           </p>
           <p className="text-sm text-slate-500">Advisor: {data.advisor ?? 'Not assigned'}</p>
+          <Link to={`/students/${data.id}/skills`} className="text-sm text-indigo-600 hover:underline">
+            View skill profile and job-role readiness
+          </Link>
+           <Link to={`/students/${data.id}/roadmap`} className="block text-sm text-indigo-600 hover:underline">
+            View learning roadmap
+          </Link>
         </div>
         <div className="text-right">
           <div className="mb-1 text-xs uppercase text-slate-400">Risk level</div>
