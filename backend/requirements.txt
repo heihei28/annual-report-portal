@@ -9,3 +9,7 @@ matplotlib
 jinja2
 playwright
 google-genai
+scipy
+numpy
+scikit-learn
+ortools

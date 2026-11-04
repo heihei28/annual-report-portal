@@ -22,6 +22,10 @@ import CalendarPage from './pages/Calendar'
 import Kanban from './pages/Kanban'
 import Skills from './pages/Skills'
 import Roadmap from './pages/Roadmap'
+import Evaluation from './pages/Evaluation'
+import Cohort from './pages/Cohort'
+import Teams from './pages/Teams'
+
 
 const ALL: Role[] = ['student', 'parent', 'faculty', 'hod', 'admin']
 const STAFF: Role[] = ['faculty', 'hod', 'admin']
@@ -75,6 +79,9 @@ export default function App() {
               <Route path="/data-entry" element={<DataEntry />} />
               <Route path="/kanban" element={<Kanban />} />
               <Route path="/alerts/:alertId" element={<AlertDetail />} />
+              <Route path="/evaluation" element={<Evaluation />} />
+              <Route path="/cohort" element={<Cohort />} />
+              <Route path="/teams" element={<Teams />} />
             </Route>
             <Route element={<ProtectedRoute allow={['hod', 'admin']} />}>
               <Route path="/reports" element={<Reports />} />

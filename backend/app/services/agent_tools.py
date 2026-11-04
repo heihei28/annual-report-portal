@@ -112,6 +112,49 @@ def metrics_for(student_id):
                               "attendance_pct": x["attendance_pct"]} for x in weakest],
     }
 
+def _team_args(user, args):
+    if user.role == "admin" or not user.department_id:
+        raise ToolError("Team plans from the assistant are for faculty and HoDs. Admins can use the Team builder page.")
+    role = text_arg(args.get("role_code"), "role_code", 60)
+    try:
+        size = int(args.get("team_size") or 4)
+        year = int(args["year"]) if args.get("year") else None
+    except (TypeError, ValueError):
+        raise ToolError("team_size and year must be numbers")
+    rolls = args.get("roll_nos") or None
+    return role, size, year, rolls
+
+
+def _make_plan(user, args):
+    from fastapi import HTTPException
+    from . import teams as TS
+    role, size, year, rolls = _team_args(user, args)
+    try:
+        return TS.plan(user.department_id, role, size, year, rolls), role, size, year
+    except HTTPException as e:
+        raise ToolError(str(e.detail))
+
+
+def form_teams_preview(user, args):
+    res, _, _, _ = _make_plan(user, args)
+    s = res["summary"]
+    details = [
+        f"{s['students']} students into {s['teams']} teams for {res['role']['name']}",
+        f"Skill coverage {s['coverage_pct']}% (random shuffle: {s['baseline']['coverage_pct']}%)",
+        f"Strength gap between teams {s['spread']} points (random shuffle: {s['baseline']['spread']})",
+    ]
+    details += [f"Team {t['no']}: " + ", ".join(m["roll_no"] for m in t["members"]) for t in res["teams"][:12]]
+    return {"summary": f"Form {s['teams']} balanced teams and save the plan", "details": details}
+
+
+def form_teams_execute(user, args):
+    from . import teams as TS
+    res, role, size, year = _make_plan(user, args)       # re-run at confirm time: same input, same teams
+    name = str(args.get("plan_name") or f"Teams for {role}").strip()[:80]
+    saved = TS.save_plan(user, user.department_id, name, role, size, year, res["assignment"])
+    m = saved["metrics"]
+    return f"Saved '{name}': {m['teams']} teams, skill coverage {m['coverage_pct']}%, strength gap {m['spread']} points."
+
 
 # ---------------- read tools ----------------
 def find_student(user, args):
@@ -389,6 +432,7 @@ def _s(desc, enum=None):
     return d
 
 
+
 TOOLS = {
     "find_student": {
         "roles": STAFF, "write": False, "run": find_student,
@@ -458,6 +502,20 @@ TOOLS = {
         "desc": "Prepare a message to the student's faculty advisor. This creates a confirmation card and "
                 "does not send until the user confirms.",
         "params": _obj({"message": _s("The message, under 80 words, in the user's own voice")}, ["message"]),
+    },
+    "form_teams": {
+        "roles": ("faculty", "hod"), "write": True, "preview": form_teams_preview, "execute": form_teams_execute,
+        "desc": "Prepare balanced project teams for students in the user's department, so that each team covers the "
+                "skills of a target job role and teams are equally strong. This creates a confirmation card and does "
+                "not save anything until the user confirms.",
+        "params": _obj({
+            "role_code": _s("Target job role code, e.g. software_developer"),
+            "team_size": {"type": "INTEGER", "description": "Preferred team size from 2 to 6, default 4"},
+            "year": {"type": "INTEGER", "description": "Only students of this year (1-4), optional"},
+            "roll_nos": {"type": "ARRAY", "items": {"type": "STRING"},
+                         "description": "Only these roll numbers, optional; default is everyone with enough evidence"},
+            "plan_name": _s("A short name for the saved plan, optional"),
+        }, ["role_code"]),
     },
 }
 
