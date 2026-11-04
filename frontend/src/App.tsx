@@ -21,6 +21,7 @@ import Assistant from './pages/Assistant'
 import CalendarPage from './pages/Calendar'
 import Kanban from './pages/Kanban'
 import Skills from './pages/Skills'
+import Roadmap from './pages/Roadmap'
 
 const ALL: Role[] = ['student', 'parent', 'faculty', 'hod', 'admin']
 const STAFF: Role[] = ['faculty', 'hod', 'admin']
@@ -57,6 +58,7 @@ export default function App() {
 
             <Route element={<ProtectedRoute allow={['student', 'parent']} />}>
               <Route path="/skills" element={<Skills />} />
+              <Route path="/roadmap" element={<Roadmap />} />
             </Route>
 
             <Route path="/meetings" element={<Meetings />} />
@@ -67,6 +69,7 @@ export default function App() {
               <Route path="/classes" element={<Classes />} />
               <Route path="/classes/:offeringId" element={<ClassDetail />} />
               <Route path="/students/:studentId" element={<StudentProfile />} />
+              <Route path="/students/:studentId/roadmap" element={<Roadmap />} />
               <Route path="/students/:studentId/skills" element={<Skills />} />
               <Route path="/alerts" element={<Alerts />} />
               <Route path="/data-entry" element={<DataEntry />} />

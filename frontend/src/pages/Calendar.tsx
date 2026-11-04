@@ -10,7 +10,7 @@ import type { DatesSetArg, EventClickArg } from '@fullcalendar/core'
 import { api } from '../lib/api'
 import { useAuth } from '../store/auth'
 
-type NoteType = 'meeting' | 'event' | 'exam' | 'deadline' | 'holiday' | 'other'
+type NoteType = 'meeting' | 'event' | 'exam' | 'deadline' | 'holiday' | 'other' | 'roadmap'
 
 interface CalItem {
   id: string
@@ -24,7 +24,7 @@ interface CalItem {
 
 const COLORS: Record<NoteType, string> = {
   meeting: '#4f46e5', event: '#0ea5e9', exam: '#dc2626',
-  deadline: '#d97706', holiday: '#16a34a', other: '#94a3b8',
+  deadline: '#d97706', holiday: '#16a34a', other: '#94a3b8', roadmap: '#8b5cf6',
 }
 
 function NoteForm({ onCreated }: { onCreated: () => void }) {

@@ -4,7 +4,7 @@ export interface KanbanCard {
   id: number; board_id: number; column_id: number; title: string
   description: string | null; assignee_id: string | null; assignee_name: string | null
   due_date: string | null; priority: 'low' | 'normal' | 'high'
-  source: 'manual' | 'alert' | 'report'; link: string | null
+  source: 'manual' | 'alert' | 'report' | 'roadmap'; link: string | null
   position: number; created_by_name: string | null
 }
 export interface KanbanBoardDetail {
